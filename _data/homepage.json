@@ -98,6 +98,11 @@
   ],
   "news": [
     {
+      "date": "2026.12",
+      "text": "We relased ELLSA 2 and ELLSA-Bench, both focusing on multimodal full-duplex interaction.",
+      "url": "https://huggingface.co/collections/tsinghua-ee/ellsa"
+    },
+    {
       "date": "2026.08",
       "text": "One co-authored paper is accepted as EMNLP 2026 Findings.",
       "url": "https://arxiv.org/abs/2606.02615"
@@ -116,11 +121,6 @@
       "date": "2026.01",
       "text": "ELLSA is accepted by ICLR 2026.",
       "url": "https://openreview.net/forum?id=LYyoRqf0Ij"
-    },
-    {
-      "date": "2025.09",
-      "text": "SALMONN-omni is accepted by NeurIPS 2025.",
-      "url": "https://openreview.net/forum?id=AsRB5nmlOD"
     }
   ],
   "publications": [
