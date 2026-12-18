@@ -1,4 +1,41 @@
 (function () {
+  const formatHomepageText = () => {
+    const home = document.querySelector(".home-page");
+    if (!home) return;
+
+    // Match \black{...}, \color(red){...}, or both commands together.
+    const markup = /(\\black)?(?:\\color\(([^()]+)\))?\{([^{}]+)\}/g;
+    const walker = document.createTreeWalker(home, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.data.includes("\\") && !node.parentElement.closest("script, style, code, pre, textarea")) {
+        nodes.push(node);
+      }
+    }
+
+    nodes.forEach((node) => {
+      const fragment = document.createDocumentFragment();
+      let offset = 0;
+      for (const match of node.data.matchAll(markup)) {
+        const [source, bold, color, content] = match;
+        if (!bold && !color) continue;
+        const element = document.createElement(bold ? "strong" : "span");
+        if (color) {
+          element.style.color = color;
+          if (!element.style.color) continue;
+        }
+        element.textContent = content;
+        fragment.append(node.data.slice(offset, match.index), element);
+        offset = match.index + source.length;
+      }
+      if (offset) {
+        fragment.append(node.data.slice(offset));
+        node.replaceWith(fragment);
+      }
+    });
+  };
+
   const normalize = (value) => String(value || "").trim().toLowerCase();
 
   const splitTags = (value) => String(value || "").split(",").map((tag) => tag.trim()).filter(Boolean);
@@ -629,6 +666,7 @@
     }
   };
 
+  formatHomepageText();
   initPublicationFilters();
   initPublicationDetails();
   initLifeViews();

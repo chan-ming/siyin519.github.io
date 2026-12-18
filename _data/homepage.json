@@ -94,17 +94,17 @@
   ],
   "about": [
     "I am a Ph.D. student at Department of Electronic Engineering, Tsinghua University. My research focuses mainly on speech and audio LLMs, particularly multimodal full-duplex interaction now. My recent work explores multimodal full-duplex interaction, speech quality evaluation with auditory LLMs and speech-based in-context learning.",
-    "I am open to academic collaboration on speech, audio, and multimodal intelligence."
+    "I am open to academic collaboration on speech, audio, and multimodal intelligence. \\black\\color(red){I am currently looking for internship and full-time opportunities with a planned graduation in 2028.}"
   ],
   "news": [
     {
       "date": "2026.12",
-      "text": "One paper is accepted by ICLR 2027. See you in San Francisco🌉!",
+      "text": "One co-authored paper is accepted by ICLR 2027. See you in San Francisco🌉!",
       "url": "https://openreview.net/forum?id=qZVGWQneRt"
     },
     {
       "date": "2026.12",
-      "text": "We relased ELLSA 2 and ELLSA-Bench, both focusing on multimodal full-duplex interaction.",
+      "text": "We released ELLSA 2 and ELLSA-Bench, both focusing on multimodal full-duplex interaction.",
       "url": "https://huggingface.co/collections/tsinghua-ee/ellsa"
     },
     {
